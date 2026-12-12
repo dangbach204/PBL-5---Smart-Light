@@ -1,42 +1,43 @@
 # PBL5 - Smart Light
 
-Dự án đèn ma trận LED điều khiển bằng ESP32-C3. Firmware cung cấp điều khiển
-tại thiết bị, giao diện web cục bộ và kết nối ESP RainMaker. Thư mục
-`app_android/` chứa ứng dụng Android ESP RainMaker được dùng để ghép nối và
-điều khiển thiết bị.
+An ESP32-C3-controlled LED matrix project. The firmware provides on-device
+controls, a local web interface, and ESP RainMaker connectivity. The
+`app_android/` directory contains the ESP RainMaker Android app used to
+provision and control the device.
 
-## Thành phần
+## Components
 
-- [`smart_light/`](./smart_light/): firmware ESP-IDF cho ESP32-C3.
-- [`app_android/`](./app_android/): ứng dụng Android RainMaker.
+- [`smart_light/`](./smart_light/): ESP-IDF firmware for the ESP32-C3.
+- [`app_android/`](./app_android/): RainMaker Android app.
 - [`smart_light/README_RAINMAKER.md`](./smart_light/README_RAINMAKER.md):
-  hướng dẫn ghép nối, OTA và ESP Insights.
+  provisioning, OTA, and ESP Insights instructions.
 - [`smart_light/README_OLED_MENU.md`](./smart_light/README_OLED_MENU.md):
-  cách đấu nối và sử dụng menu OLED.
+  OLED wiring and menu instructions.
 
-Firmware hỗ trợ ma trận LED 32 × 15, hiệu ứng và hiển thị chữ/hình, hiệu ứng
-âm thanh với mic I2S, menu OLED, điều khiển qua Wi-Fi/web và ESP RainMaker.
-Phiên bản firmware hiện được đặt trong `smart_light/CMakeLists.txt`.
+The firmware supports a 32 × 15 LED matrix, effects and text/image display,
+audio-reactive effects using an I2S microphone, an OLED menu, Wi-Fi/web
+controls, and ESP RainMaker. The firmware version is set in
+`smart_light/CMakeLists.txt`.
 
-## Phần cứng
+## Hardware
 
-| Thiết bị | Chân ESP32-C3 |
+| Device | ESP32-C3 pin |
 | --- | --- |
-| DIN ma trận LED | GPIO 4 |
-| Micro I2S SCK / WS / SD | GPIO 5 / 6 / 7 |
-| OLED SSD1306 SDA / SCL | GPIO 2 / 3 |
-| Nút di chuyển / chọn | GPIO 0 / 1 |
-| LED RGB trên board | GPIO 8 |
+| LED matrix DIN | GPIO 4 |
+| I2S microphone SCK / WS / SD | GPIO 5 / 6 / 7 |
+| SSD1306 OLED SDA / SCL | GPIO 2 / 3 |
+| Navigation / select buttons | GPIO 0 / 1 |
+| On-board RGB LED | GPIO 8 |
 
-OLED và các thiết bị ngoại vi cần dùng mức logic 3,3 V phù hợp. Nối chân còn
-lại của mỗi nút xuống GND. Xem
-[`README_OLED_MENU.md`](./smart_light/README_OLED_MENU.md) để biết thêm về
-đấu nối OLED và cách thao tác menu.
+Use compatible 3.3 V logic for the OLED and peripherals. Connect the other
+terminal of each button to GND. See
+[`README_OLED_MENU.md`](./smart_light/README_OLED_MENU.md) for more OLED
+wiring details and menu instructions.
 
-## Build và nạp firmware
+## Build and flash the firmware
 
-Cài đặt ESP-IDF phiên bản 5.1 trở lên và kích hoạt môi trường ESP-IDF trước
-khi chạy các lệnh sau:
+Install ESP-IDF version 5.1 or later and activate the ESP-IDF environment
+before running:
 
 ```sh
 cd smart_light
@@ -45,27 +46,27 @@ idf.py build
 idf.py -p PORT flash monitor
 ```
 
-Thay `PORT` bằng cổng serial của board, ví dụ `/dev/ttyUSB0` trên Linux.
-`set-target` chỉ cần thiết lập khi tạo cấu hình build lần đầu. Nếu thay đổi
-bảng phân vùng, có thể cần xóa flash và ghép nối thiết bị lại; thao tác này
-xóa dữ liệu đã lưu trên board.
+Replace `PORT` with the board's serial port, for example `/dev/ttyUSB0` on
+Linux. Set the target when creating the build configuration for the first
+time. If you change the partition table, you may need to erase the flash and
+provision the device again; erasing the flash removes data stored on the
+board.
 
-## Ứng dụng Android
+## Android app
 
-Mở thư mục `app_android/` trong Android Studio, cài Android SDK cần thiết và
-đồng bộ Gradle. Gradle yêu cầu file `app_android/local.properties` để biết
-đường dẫn Android SDK và các tuỳ chọn provisioning. Tạo file này trên máy
-của bạn, không dùng đường dẫn SDK của máy khác; các tuỳ chọn mẫu được mô tả
-trong [`app_android/README.md`](./app_android/README.md).
+Open `app_android/` in Android Studio, install the required Android SDK, and
+sync Gradle. Gradle requires `app_android/local.properties` to specify the
+Android SDK location and provisioning options. Create this file on your
+machine rather than reusing another machine's SDK path. Example options are
+described in [`app_android/README.md`](./app_android/README.md).
 
-## Cấu hình riêng và bảo mật
+## Local configuration and security
 
-- Cấu hình Wi-Fi của firmware nằm trong `smart_light/main/config.h`. Hãy thay
-  thông tin mẫu bằng cấu hình riêng của bạn và không đưa mật khẩu Wi-Fi thật
-  lên Git.
-- Không commit `local.properties`, cấu hình dịch vụ Google/Firebase, khóa ký
-  ứng dụng hoặc thông tin xác thực.
-- Khi sử dụng mạng Wi-Fi, thiết bị chỉ hỗ trợ mạng 2,4 GHz.
+- Firmware Wi-Fi settings are in `smart_light/main/config.h`. Replace the
+  sample values with your own and do not commit real Wi-Fi passwords.
+- Do not commit `local.properties`, Google/Firebase service configuration,
+  app-signing keys, or credentials.
+- The device supports 2.4 GHz Wi-Fi only.
 
-Các hướng dẫn riêng về provisioning, điều khiển khi mất Internet và OTA nằm
-trong [`smart_light/README_RAINMAKER.md`](./smart_light/README_RAINMAKER.md).
+For details on provisioning, offline controls, and OTA, see
+[`smart_light/README_RAINMAKER.md`](./smart_light/README_RAINMAKER.md).
