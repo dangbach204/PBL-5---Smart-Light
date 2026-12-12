@@ -1,0 +1,28 @@
+# ESP-IDF generated files
+/smart_light/build/
+/smart_light/sdkconfig
+/smart_light/sdkconfig.old
+/smart_light/managed_components/
+/smart_light/config.env
+
+# Android / Gradle generated files
+**/build/
+**/.gradle/
+**/.cxx/
+**/.externalNativeBuild/
+/app_android/.idea/
+*.iml
+
+# Local machine configuration and credentials
+local.properties
+google-services.json
+*.keystore
+*.jks
+*.p12
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
