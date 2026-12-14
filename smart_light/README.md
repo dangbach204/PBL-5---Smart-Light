@@ -86,8 +86,6 @@ Nếu sao chép project sang vị trí khác, tạo lại thư mục build để
 cache trỏ tới đường dẫn cũ. Giữ `sdkconfig` để giữ cấu hình đang dùng;
 `sdkconfig.defaults` phục vụ khởi tạo cấu hình mới.
 
-Chi tiết Alexa, OTA và cấu hình Insights tối giản: [README_RAINMAKER.md](README_RAINMAKER.md).
-
 ## Các tối ưu và kiểm tra
 
 - Tính biên dải tần FFT một lần lúc khởi tạo; lấy năng lượng lớn nhất trong
