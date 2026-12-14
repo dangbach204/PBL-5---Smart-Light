@@ -1,4 +1,4 @@
-# SmartLight V2
+# SmartLight
 
 Firmware ESP-IDF cho ESP32-C3. V2 được chia thành component theo chức năng;
 `main/` chỉ khởi tạo hệ thống và điều phối vòng lặp.
